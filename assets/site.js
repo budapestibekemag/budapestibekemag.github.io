@@ -66,6 +66,24 @@
     form.addEventListener('change', function (ev) {
       var fs = ev.target.closest && ev.target.closest('fieldset'); if (fs) { fs.classList.remove('bad'); } err.hidden = true;
     });
+    // `Most nem szeretnék önkénteskedni` is ticked by default and excludes the teams (Gergő, 2026-12-01)
+    var none = form.querySelector('[name=teams_none]');
+    var teamBoxes = form.querySelectorAll('[name=teams]');
+    if (none) {
+      none.addEventListener('change', function () {
+        if (none.checked) { Array.prototype.forEach.call(teamBoxes, function (b) { b.checked = false; }); }
+      });
+      Array.prototype.forEach.call(teamBoxes, function (b) {
+        b.addEventListener('change', function () { none.checked = !form.querySelector('[name=teams]:checked'); });
+      });
+    }
+    // the folded `Más kerület vagy település` part shows how many of its choices are taken
+    var moreD = form.querySelector('.more-d'), moreN = moreD && moreD.querySelector('.more-n');
+    function countMore() {
+      var n = moreD.querySelectorAll('input:checked').length + (val('district_other') ? 1 : 0);
+      moreN.textContent = n ? n + ' kiválasztva' : ''; moreN.hidden = !n;
+    }
+    if (moreD && moreN) { moreD.addEventListener('change', countMore); moreD.addEventListener('input', countMore); }
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       // districts are chips since 2026-12-01; a town outside Budapest goes beside them, all in one answer
