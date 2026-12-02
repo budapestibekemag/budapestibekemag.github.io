@@ -232,6 +232,8 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
 
 /* volunteer page */
 .team{padding:22px;border-top:5px solid var(--c,var(--gold))}
+.team.closed{grid-column:1/-1}
+.team-note{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--gold-3);font-size:.93rem}
 .team h3{display:flex;align-items:center;gap:10px}
 .team .ic{font-size:1.4rem}
 .team ul{margin:10px 0 0;padding-left:18px;font-size:.93rem;color:var(--ink)}
