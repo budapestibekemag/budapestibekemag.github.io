@@ -462,6 +462,8 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
 .team-opt b{display:block;color:var(--deep);font-size:.92rem}
 .team-opt em{display:block;font-style:normal;color:var(--muted);font-size:.8rem;line-height:1.35}
 .team-opt.none{background:var(--cream)}
+/* `Most nem szeretnék önkénteskedni`: no tick box, the highlight shows it is chosen (Gergő, 2026-12-02) */
+.team-opt.none{grid-template-columns:24px 1fr}
 .fld input.bad{border-color:var(--rust)}
 fieldset.bad .chip-check span{border-color:var(--rust)}
 .nl-error{background:#fbeee6;color:#7a3416;border-radius:12px;padding:10px 14px;margin:16px 0 0}
