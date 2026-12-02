@@ -535,7 +535,9 @@ fieldset.bad .chip-check span{border-color:var(--rust)}
 .nl-steps:not(.stepping) [data-next],.nl-steps:not(.stepping) [data-prev]{display:none}
 .nl-steps:not(.stepping) .nl-step+.nl-step{border-top:1px solid var(--frame);padding-top:20px;margin-top:10px}
 .nl-steps:not(.stepping) .nl-step:first-child .nl-send{display:none}
-/* the second page only after `Szeretnél nálunk önkénteskedni?` (Gergő, 2026-12-02 evening); the step bar shows on it */
+/* the newsletter page a little wider (Gergő, 2026-12-02 late: „szélességében lehetne ez szélesebb egy kicsivel”) */
+.nl-sec.nl-wide{max-width:1240px}
+/* the second page only after `Szeretnél nálunk önkénteskedni?` (Gergő, 2026-12-02 evening), the same on the volunteer form after `Szívesen feliratkozom`; the step bar shows on it */
 .nl-steps [hidden]{display:none!important}
 .nl-steps.stepping:not(.at2) .nl-prog{display:none}
 .nl-volq .team-opt{max-width:520px}
