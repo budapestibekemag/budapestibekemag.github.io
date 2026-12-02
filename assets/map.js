@@ -1,5 +1,7 @@
 /* Budapesti Békemag map page (/terkep/): pick a district or a venue, filter by rhythm.
-   Every choice is in the address (#xiv, #inside), so a chosen district can be sent as a link. */
+   Every choice is in the address (#xiv, #inside), so a chosen district can be sent as a link.
+   The venues stand in a grid under the map (Gergő, 2026-12-02: „3 hasábban vagy valami hasonló”);
+   the side panel beside the map shows the intro, or a copy of the chosen venue's card. */
 (function () {
   var svg = document.querySelector('.bpmap');
   if (!svg) { return; }
@@ -9,13 +11,15 @@
   var intro = document.getElementById('mv-intro');
   var empty = document.getElementById('mv-empty');
   var back = panel.querySelector('.mv-back');
-  var cards = Array.prototype.slice.call(panel.querySelectorAll('.mv-list .mv'));
+  var chosen = panel.querySelector('.mv-chosen');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.mvgrid .mv'));
   var tip = box.querySelector('.maptip');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
   var filter = '';
 
   function all(sel) { return Array.prototype.slice.call(svg.querySelectorAll(sel)); }
   function venueById(id) { return cards.filter(function (c) { return c.getAttribute('data-venue') === id; })[0]; }
+  function phone() { return window.matchMedia('(max-width: 900px)').matches; }
 
   function mark(districtId, venueId) {
     all('.dist').forEach(function (a) { a.classList.toggle('sel', !!districtId && a.getAttribute('data-d') === districtId); });
@@ -29,13 +33,32 @@
     svg.classList.toggle('has-sel', !!(districtId || venueId));
   }
 
-  function show(list) {
-    cards.forEach(function (c) { c.hidden = list.indexOf(c) < 0; });
+  // the grid: the rhythm filter hides cards, the chosen venues are highlighted
+  function grid(picked) {
+    cards.forEach(function (c) {
+      c.hidden = !!filter && !c.querySelector('.r-' + filter);
+      var on = picked.indexOf(c) >= 0;
+      c.classList.toggle('sel', on);
+      if (on) { c.setAttribute('aria-current', 'true'); } else { c.removeAttribute('aria-current'); }
+    });
+  }
+
+  // a copy of each chosen card in the side panel, without ids so the page keeps unique ones
+  function copy(list) {
+    chosen.innerHTML = '';
+    list.forEach(function (c) {
+      var cl = c.cloneNode(true);
+      cl.removeAttribute('id'); cl.removeAttribute('aria-current'); cl.classList.remove('sel');
+      Array.prototype.forEach.call(cl.querySelectorAll('[id]'), function (el) { el.removeAttribute('id'); });
+      Array.prototype.forEach.call(cl.querySelectorAll('[data-when-empty]'), function (el) { el.removeAttribute('data-when-empty'); });
+      chosen.appendChild(cl);
+    });
   }
 
   function reset() {
     intro.hidden = false; empty.hidden = true; back.hidden = true;
-    show(cards.filter(function (c) { return !filter || c.querySelector('.r-' + filter); }));
+    copy([]);
+    grid([]);
     mark('', '');
   }
 
@@ -49,10 +72,11 @@
     intro.hidden = true; back.hidden = false;
     empty.hidden = list.length > 0;
     if (!list.length) { empty.querySelector('[data-empty-name]').textContent = names[id]; }
-    show(list);
+    copy(list);
+    grid(list);
     mark(district, venue ? id : '');
-    if (scroll && window.matchMedia('(max-width: 900px)').matches) {
-      (list[0] || empty).scrollIntoView({behavior: 'smooth', block: 'start'});
+    if (scroll && phone()) {
+      (chosen.firstElementChild || empty).scrollIntoView({behavior: 'smooth', block: 'start'});
     }
   }
 
@@ -90,29 +114,30 @@
     box.scrollIntoView({behavior: 'smooth', block: 'start'});
   });
 
-  // "Link másolása": the page address with the venue chosen
-  Array.prototype.forEach.call(document.querySelectorAll('[data-maplink]'), function (b) {
-    b.addEventListener('click', function () {
-      var url = location.origin + location.pathname + '#' + b.getAttribute('data-maplink');
-      var done = function () { b.textContent = 'Link kimásolva'; setTimeout(function () { b.textContent = 'Link másolása'; }, 2500); };
-      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
-        navigator.share({title: document.title, url: url}).catch(function () {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(done);
-      }
-    });
+  // "Megosztom": the page address with the venue chosen (on phones the share sheet); one
+  // listener for the grid and for the copies in the side panel
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-maplink]');
+    if (!b) { return; }
+    var url = location.origin + location.pathname + '#' + b.getAttribute('data-maplink');
+    var done = function () { b.textContent = 'Link kimásolva'; setTimeout(function () { b.textContent = 'Megosztom'; }, 2500); };
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      navigator.share({title: document.title, url: url}).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(done);
+    }
   });
 
   // a small label under the mouse (computers only; on phones the tap opens the card)
   if (window.matchMedia('(hover: hover)').matches) {
     // the venue names stay hidden until the pointer is on their district or pin (Gergő, 2026-12-01)
-    function hover(a) {
+    var hover = function (a) {
       var d = a && a.getAttribute('data-d'), v = a && a.getAttribute('data-v');
       all('.vname').forEach(function (t) {
         var id = t.getAttribute('data-for'), c = venueById(id);
         t.classList.toggle('hov', !!a && (v ? id === v : !!c && c.getAttribute('data-district') === d));
       });
-    }
+    };
     svg.addEventListener('mousemove', function (ev) {
       var a = ev.target.closest('a');
       hover(a);
@@ -129,5 +154,8 @@
     svg.addEventListener('mouseleave', function () { tip.hidden = true; hover(null); });
   }
 
-  fromHash(false);
+  // the first choice waits for site.js (it runs after this file), which hides past evenings,
+  // so the copy in the side panel never shows one
+  if (document.readyState === 'complete') { fromHash(false); }
+  else { document.addEventListener('DOMContentLoaded', function () { fromHash(false); }); }
 })();

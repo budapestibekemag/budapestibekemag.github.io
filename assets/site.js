@@ -196,19 +196,3 @@
     });
   });
 })();
-
-// "Béketársak a világban": the Google My Maps frame is created only after a click
-(function () {
-  document.addEventListener('click', function (ev) {
-    var b = ev.target.closest && ev.target.closest('[data-loadmap]');
-    if (!b) return;
-    var box = b.closest('.wm-frame');
-    if (!box) return;
-    var f = document.createElement('iframe');
-    f.src = box.getAttribute('data-src');
-    f.title = 'Béketársak a világban: a Békemeditáció közös térképe';
-    f.loading = 'lazy';
-    box.innerHTML = '';
-    box.appendChild(f);
-  });
-})();
