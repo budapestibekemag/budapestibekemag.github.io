@@ -483,3 +483,16 @@ fieldset.bad .chip-check span{border-color:var(--rust)}
 .wm-cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;color:var(--muted)}
 .wm-cover p{margin:0;max-width:34ch}
 @media (max-width:640px){.wm-frame{aspect-ratio:3/4}}
+
+/* the volunteer signup form on /onkentesseg/ (Gergő, 2026-12-02): the newsletter form's look, plus a phone field,
+   `Csak online tudok segíteni` under the places and the newsletter question with its follow-up */
+.vf-sec{padding-top:10px}
+.fld input[type=tel]{width:100%;font:inherit;font-size:.97rem;color:var(--ink);background:#fff;border:1.5px solid var(--frame);border-radius:12px;padding:10px 14px}
+.fld .opt{font-style:normal;font-weight:400;color:var(--muted);font-size:.85rem}
+.chips.online{margin-top:10px}
+.chip-check.round span::before{border-radius:50%}
+.vf-nl{padding:14px 16px;border-radius:12px;background:var(--cream)}
+.vf-nl legend{float:left;width:100%;margin-bottom:8px}
+.vf-nl .chips{clear:both}
+.vf-ask{margin-top:14px}
+.vf-askq{margin:0 0 4px;font-weight:700;color:var(--deep);font-size:.95rem}

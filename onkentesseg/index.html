@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#113625">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=0406cab8df">
+<link rel="stylesheet" href="../assets/site.css?v=b6a151a672">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hu_HU">
 <meta property="og:site_name" content="Budapesti Békemag">
@@ -36,7 +36,7 @@
   <p class="crumbs"><a href="../">Kezdőlap</a> › Önkéntesség</p>
   <h1>Önkéntesség a Budapesti Békemagnál</h1>
   <p class="lead">A budapesti alkalmakat önkéntesek szervezik: mi keressük a helyszíneket, mi hirdetjük meg az estéket, és mi vigyázunk arra, hogy aki eljön, otthon érezze magát. Nem kell hozzá előképzettség, csak kedv és egy kis idő.</p>
-  <div class="btns"><a class="btn gold" href="#csatlakozas">Így csatlakozhatsz</a><a class="btn light" href="#csapatok">Csapataink</a></div>
+  <div class="btns"><a class="btn gold" href="#jelentkezes">Jelentkezem önkéntesnek</a><a class="btn light" href="#csatlakozas">Így csatlakozhatsz</a><a class="btn light" href="#csapatok">Csapataink</a></div>
 </div></section>
 <section class="wrap sec" id="csapatok">
   <div class="sec-h"><h2>Csapataink</h2><p>Mindegyiknek más a dolga. Melyik szólít meg?</p></div>
@@ -55,11 +55,57 @@
   <div class="sec-h"><h2>Így csatlakozhatsz</h2></div>
   <ol class="steps">
     <li><b>Gyere el egy estére</b><p>A legjobb kezdés egy közös alkalom: megismersz minket, és mi is téged. <a href="../#alkalmak">A következő alkalmak</a></p></li>
-    <li><b>Szólj nekünk</b><p>Írj a <a href="https://m.me/cm/_kln8Pe01XXd4Qo1/" rel="noopener">Messenger-közösségben</a> vagy a <a href="mailto:budapestibekemag@gmail.com">budapestibekemag@gmail.com</a> címre. Az alkalmakon a kontaktlapon is megjelölheted, melyik csapatban segítenél.</p></li>
+    <li><b>Töltsd ki a jelentkezést</b><p>Lent a <a href="#jelentkezes">rövid jelentkezés</a>: a neved, az elérhetőséged, és hogy hol segítenél szívesen. Ha inkább írnál, a <a href="https://m.me/cm/_kln8Pe01XXd4Qo1/" rel="noopener">Messenger-közösségben</a> vagy a <a href="mailto:budapestibekemag@gmail.com">budapestibekemag@gmail.com</a> címen is szólhatsz.</p></li>
     <li><b>Beszélgessünk egy keveset</b><p>Egy rövid, baráti beszélgetésen megismerjük egymást, és megbeszéljük, miben segítenél szívesen.</p></li>
     <li><b>Vállalj egy kis első feladatot</b><p>Egy estére, egy posztra, egy helyszínre: a többi jön magától.</p></li>
   </ol>
-  <div class="btns"><a class="btn main" href="https://m.me/cm/_kln8Pe01XXd4Qo1/" rel="noopener">Belépek a Messenger-közösségbe</a><a class="btn line" href="mailto:budapestibekemag@gmail.com?subject=%C3%96nk%C3%A9ntes%20lenn%C3%A9k">Írok e-mailt</a></div>
+  <div class="btns"><a class="btn main" href="#jelentkezes">Jelentkezem önkéntesnek</a><a class="btn line" href="https://m.me/cm/_kln8Pe01XXd4Qo1/" rel="noopener">Belépek a Messenger-közösségbe</a></div>
+</section>
+<section class="wrap sec vf-sec" id="jelentkezes">
+  <div class="sec-h"><h2>Jelentkezz önkéntesnek</h2><p>Pár kérdés az egész. Ha valamiben bizonytalan vagy, a beszélgetésen úgyis átbeszéljük.</p></div>
+  <form class="card nl-form vf-form" data-volunteer-form novalidate
+   data-action="https://docs.google.com/forms/d/e/1FAIpQLSenUF_wqi1CzI4Sn_4eKM-jVe6B_O7zOH1VB9SWdJdCisCD7w/formResponse" data-fallback="https://docs.google.com/forms/d/e/1FAIpQLSenUF_wqi1CzI4Sn_4eKM-jVe6B_O7zOH1VB9SWdJdCisCD7w/viewform"
+   data-name="entry.110123721" data-email="entry.1279817372" data-phone="entry.1462613064" data-facebook="entry.1666417024"
+   data-places="entry.45034854" data-teams="entry.543010992" data-note="entry.1083829911"
+   data-newsletter="entry.742188741" data-ask="entry.725351912" data-nl-no="Még nem">
+   <div class="nl-cols">
+    <div class="nl-col">
+     <h2 class="nl-colh"><span class="stepn">1</span>Rólad</h2>
+     <label class="fld"><span>A teljes neved <b>*</b></span><input type="text" name="name" autocomplete="name" required></label>
+     <label class="fld"><span>Az e-mail-címed <b>*</b></span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+     <label class="fld"><span>A telefonszámod <b>*</b></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
+     <label class="fld"><span>A Facebook-neved vagy a profilod linkje <i class="opt">(nem kötelező)</i></span>
+      <small>Így könnyebben megtalálunk.</small>
+      <input type="text" name="facebook" autocomplete="off"></label>
+     <fieldset class="fld" data-need="places"><legend>Hol tudnál személyesen segíteni? <b>*</b></legend>
+      <small>Többet is választhatsz.</small>
+      <div class="chips districts"><label class="chip-check"><input type="checkbox" name="places" value="I. kerület"><span>I.</span></label><label class="chip-check"><input type="checkbox" name="places" value="II. kerület"><span>II.</span></label><label class="chip-check"><input type="checkbox" name="places" value="III. kerület"><span>III.</span></label><label class="chip-check"><input type="checkbox" name="places" value="IV. kerület"><span>IV.</span></label><label class="chip-check"><input type="checkbox" name="places" value="V. kerület"><span>V.</span></label><label class="chip-check"><input type="checkbox" name="places" value="VI. kerület"><span>VI.</span></label><label class="chip-check"><input type="checkbox" name="places" value="VII. kerület"><span>VII.</span></label><label class="chip-check"><input type="checkbox" name="places" value="VIII. kerület"><span>VIII.</span></label><label class="chip-check"><input type="checkbox" name="places" value="IX. kerület"><span>IX.</span></label><label class="chip-check"><input type="checkbox" name="places" value="X. kerület"><span>X.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XI. kerület"><span>XI.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XII. kerület"><span>XII.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XIII. kerület"><span>XIII.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XIV. kerület"><span>XIV.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XV. kerület"><span>XV.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XVI. kerület"><span>XVI.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XVII. kerület"><span>XVII.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XVIII. kerület"><span>XVIII.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XIX. kerület"><span>XIX.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XX. kerület"><span>XX.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XXI. kerület"><span>XXI.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XXII. kerület"><span>XXII.</span></label><label class="chip-check"><input type="checkbox" name="places" value="XXIII. kerület"><span>XXIII.</span></label></div>
+      <div class="chips towns"><label class="chip-check"><input type="checkbox" name="places" value="Szigetszentmiklós"><span>Szigetszentmiklós</span></label></div>
+      <div class="chips towns online"><label class="chip-check"><input type="checkbox" name="places_online" value="Csak online tudok segíteni"><span>Csak online tudok segíteni</span></label></div></fieldset>
+    </div>
+    <div class="nl-col">
+     <h2 class="nl-colh"><span class="stepn">2</span>Miben segítenél?</h2>
+     <fieldset class="fld" data-need="teams"><legend>Melyik csapatunkban segítenél? <b>*</b></legend>
+      <small>Többet is választhatsz, és később bármikor válthatsz.</small>
+      <div class="team-opts"><p class="team-group">Csapataink</p><label class="team-opt"><input type="checkbox" name="teams" value="Eseményszervező csapat: közösségi napok, adventi vasárnapok, vendégelőadók estjei"><span class="box" aria-hidden="true"></span><span class="ti" aria-hidden="true">🕯️</span><span><b>Eseményszervező csapat</b><em>A közösségi programok és a nagyobb alkalmak gazdái: adventi vasárnapok, közösségi napok, vendégek estjei.</em></span></label><label class="team-opt"><input type="checkbox" name="teams" value="Kommunikációs csapat: Facebook-események és posztok, hírlevél, plakátok, fotók az alkalmakról"><span class="box" aria-hidden="true"></span><span class="ti" aria-hidden="true">📣</span><span><b>Kommunikációs csapat</b><em>Ők adják hírül, mikor és hol találkozunk: Facebook-események, a heti hírlevél, plakátok, fotók.</em></span></label><label class="team-opt"><input type="checkbox" name="teams" value="Térteremtő csapat: helyszínek keresése, házigazdaként egy-egy este nyitása és zárása"><span class="box" aria-hidden="true"></span><span class="ti" aria-hidden="true">🏡</span><span><b>Térteremtő csapat</b><em>Legyen tér és házigazda minden alkalomhoz: helyszínek keresése, egy-egy este nyitása és zárása.</em></span></label><label class="team-opt"><input type="checkbox" name="teams" value="Bevonó csapat: az új érkezők és az új önkéntesek fogadása, az első feladat megtalálása"><span class="box" aria-hidden="true"></span><span class="ti" aria-hidden="true">🤝</span><span><b>Bevonó csapat</b><em>Aki jelentkezik, találja meg nálunk a helyét: az új érkezők fogadása, az első feladat megtalálása.</em></span></label><label class="team-opt"><input type="checkbox" name="teams" value="Háttércsapat: kontaktok, naptár, jelentkezések (most nem nyitott, de jelöld be, ha érdekel)"><span class="box" aria-hidden="true"></span><span class="ti" aria-hidden="true">🗂️</span><span><b>Háttércsapat</b><em>Kontaktok, naptár, jelentkezések: ami a háttérben fut. Önkénteseknek most nem nyitott, de jelöld be, ha érdekel.</em></span></label><p class="team-group">Alkalmi segítség</p><label class="team-opt"><input type="checkbox" name="teams" value="Egy-egy alkalmon segítenék: teafőzés, a terem berendezése, telekocsi"><span class="box" aria-hidden="true"></span><span class="ti" aria-hidden="true">🫖</span><span><b>Egy-egy estén</b><em>Nem kell csapat: teafőzés, a terem berendezése vagy telekocsi egyetlen alkalomra.</em></span></label></div></fieldset>
+     <label class="fld"><span>Szeretnél még valamit írni nekünk? <i class="opt">(nem kötelező)</i></span>
+      <input type="text" name="note" placeholder="például: mikor érsz rá, mihez értesz"></label>
+     <fieldset class="fld vf-nl"><legend>Fel vagy már iratkozva a hírlevelünkre?</legend>
+      <div class="chips"><label class="chip-check round"><input type="radio" name="nl" value="Már fel vagyok iratkozva" checked><span>Már fel vagyok iratkozva</span></label><label class="chip-check round"><input type="radio" name="nl" value="Még nem"><span>Még nem</span></label></div>
+      <div class="vf-ask" hidden><p class="vf-askq">Szeretnél feliratkozni a hírlevelünkre?</p>
+       <small>Általában heti 1-2 levelet küldünk az aktuális programjainkról és meditációinkról. Bármikor leiratkozhatsz.</small>
+       <div class="chips"><label class="chip-check round"><input type="radio" name="ask" value="Szívesen feliratkozom"><span>Szívesen feliratkozom</span></label><label class="chip-check round"><input type="radio" name="ask" value="Most nem"><span>Most nem</span></label></div></div></fieldset>
+    </div>
+   </div>
+   <p class="nl-error" role="alert" hidden></p>
+   <div class="nl-send"><button class="btn main" type="submit">Jelentkezem</button>
+    <small>Az adataidat csak a szervezők látják. A Bevonó csapat megkeres, és megbeszéljük, miben segítenél.</small></div>
+  </form>
+  <div class="card nl-done" id="koszonjuk" hidden tabindex="-1">
+    <div class="ic" aria-hidden="true">🙏</div>
+    <div><h2>Köszönjük, hogy jelentkeztél!</h2>
+    <p>A Bevonó csapat megkeres, és egy rövid beszélgetésen megismerjük egymást. Addig is gyere el egy <a href="../#alkalmak">közös estére</a>, vagy csatlakozz a <a href="https://m.me/cm/_kln8Pe01XXd4Qo1/" rel="noopener">Messenger-közösségünkhöz</a>.</p></div>
+  </div>
 </section>
 
 <section class="wrap sec tight" id="eddig">
@@ -97,6 +143,6 @@
   </div>
   <div class="foot-bottom">Az alkalmak ingyenesek, és mindenkit szeretettel várunk. Frissítve: 2026. december 2.</div>
 </footer>
-<script src="../assets/site.js?v=05c0098641" defer></script>
+<script src="../assets/site.js?v=48ec6f5364" defer></script>
 </body>
 </html>

@@ -111,6 +111,70 @@
       });
     });
   });
+  // the volunteer form (Gergő, 2026-12-02): posts into the volunteer Google Form the same way. `Csak online tudok
+  // segíteni` excludes the places; `Még nem` on the newsletter question opens the subscribe question (the form's
+  // second page, so pageHistory 0,1)
+  each('[data-volunteer-form]', function (form) {
+    var d = form.dataset;
+    var err = form.querySelector('.nl-error');
+    function all(sel) { return Array.prototype.slice.call(form.querySelectorAll(sel)); }
+    function checked(name) { return all('[name=' + name + ']:checked').map(function (i) { return i.value; }); }
+    function val(name) { var el = form.querySelector('[name=' + name + ']'); return el ? el.value.trim() : ''; }
+    function fail(msg, el) {
+      err.textContent = msg; err.hidden = false;
+      if (el) { el.classList.add('bad'); if (el.focus) { el.focus(); } el.scrollIntoView({block: 'center', behavior: 'smooth'}); }
+    }
+    form.addEventListener('input', function (ev) { if (ev.target.classList) { ev.target.classList.remove('bad'); } err.hidden = true; });
+    form.addEventListener('change', function (ev) {
+      var fs = ev.target.closest && ev.target.closest('fieldset'); if (fs) { fs.classList.remove('bad'); } err.hidden = true;
+    });
+    var online = form.querySelector('[name=places_online]');
+    online.addEventListener('change', function () {
+      if (online.checked) { all('[name=places]').forEach(function (b) { b.checked = false; }); }
+    });
+    all('[name=places]').forEach(function (b) {
+      b.addEventListener('change', function () { if (b.checked) { online.checked = false; } });
+    });
+    var ask = form.querySelector('.vf-ask');
+    all('[name=nl]').forEach(function (r) {
+      r.addEventListener('change', function () { ask.hidden = checked('nl')[0] !== d.nlNo; });
+    });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = val('name'), email = val('email'), phone = val('phone');
+      var places = checked('places').concat(checked('places_online')), teams = checked('teams');
+      if (name.split(/\s+/).filter(Boolean).length < 2) { return fail('Kérjük, a teljes neved írd be (vezeték- és keresztnév).', form.querySelector('[name=name]')); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { return fail('Kérjük, nézd meg az e-mail-címed: így nem érkezne meg a levél.', form.querySelector('[name=email]')); }
+      if (!/^\+?[0-9][0-9 ()\/.-]{6,20}$/.test(phone)) { return fail('Kérjük, a telefonszámod számjegyekkel írd be, például +36 30 123 4567.', form.querySelector('[name=phone]')); }
+      if (!places.length) { return fail('Kérjük, jelöld be, hol tudnál személyesen segíteni (vagy azt, hogy csak online).', form.querySelector('[data-need=places]')); }
+      if (!teams.length) { return fail('Kérjük, jelöld be, melyik csapatban segítenél szívesen.', form.querySelector('[data-need=teams]')); }
+      var p = new URLSearchParams();
+      p.append(d.name, name);
+      p.append(d.email, email);
+      p.append(d.phone, phone);
+      if (val('facebook')) { p.append(d.facebook, val('facebook')); }
+      places.forEach(function (v) { p.append(d.places, v); });
+      teams.forEach(function (v) { p.append(d.teams, v); });
+      if (val('note')) { p.append(d.note, val('note')); }
+      var nl = checked('nl')[0];
+      if (nl) { p.append(d.newsletter, nl); }
+      if (nl === d.nlNo) {
+        if (checked('ask')[0]) { p.append(d.ask, checked('ask')[0]); }
+        p.append('pageHistory', '0,1');
+      }
+      var btn = form.querySelector('[type=submit]');
+      btn.disabled = true; btn.textContent = 'Küldöm…';
+      fetch(d.action, {method: 'POST', mode: 'no-cors', body: p}).then(function () {
+        form.hidden = true;
+        var done = document.getElementById('koszonjuk');
+        done.hidden = false; done.focus(); done.scrollIntoView({block: 'center', behavior: 'smooth'});
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = 'Jelentkezem';
+        err.innerHTML = 'Most nem sikerült elküldeni. Próbáld újra egy perc múlva, vagy <a href="' + d.fallback + '" rel="noopener">töltsd ki itt</a>.';
+        err.hidden = false;
+      });
+    });
+  });
 })();
 
 // "Béketársak a világban": the Google My Maps frame is created only after a click
