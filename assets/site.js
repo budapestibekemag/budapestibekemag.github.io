@@ -66,6 +66,9 @@
   });
   // the newsletter form (Gergő, 2026-12-01): posts into the contact Google Form, so no page change and no Google screen.
   // The answer is sent with no-cors, so the browser cannot read Google's reply; a network failure offers the Google Form.
+  // Since 2026-12-02 evening whoever ticks a team is also signed up on the volunteer Google Form (a second post, the
+  // way the volunteer page's own form posts). With `.nl-steps` the form has a second page that slides in sideways, and
+  // only for whoever ticks `Szeretnél nálunk önkénteskedni?` on the first (Gergő, 2026-12-02 evening).
   each('[data-newsletter-form]', function (form) {
     var d = form.dataset;
     var err = form.querySelector('.nl-error');
@@ -81,29 +84,73 @@
     form.addEventListener('change', function (ev) {
       var fs = ev.target.closest && ev.target.closest('fieldset'); if (fs) { fs.classList.remove('bad'); } err.hidden = true;
     });
-    // `Most nem szeretnék önkénteskedni` is ticked by default and excludes the teams (Gergő, 2026-12-01)
-    var none = form.querySelector('[name=teams_none]');
     var teamBoxes = form.querySelectorAll('[name=teams]');
-    if (none) {
-      none.addEventListener('change', function () {
-        if (none.checked) { Array.prototype.forEach.call(teamBoxes, function (b) { b.checked = false; }); }
+    // two pages (Gergő, 2026-12-02: „mintha lapoznék egyet”): the track slides, the window takes the page's height
+    var stepsOn = form.classList.contains('nl-steps');
+    var panels = Array.prototype.slice.call(form.querySelectorAll('.nl-step'));
+    var view = form.querySelector('.nl-view');
+    var at = 1;
+    function fit() { if (stepsOn) { view.style.height = panels[at - 1].offsetHeight + 'px'; } }
+    function go(n, quiet) {
+      at = n;
+      form.classList.toggle('at2', n === 2);
+      panels.forEach(function (p, i) { p.inert = i + 1 !== n; });
+      Array.prototype.forEach.call(form.querySelectorAll('[data-prog]'), function (s) {
+        var k = +s.getAttribute('data-prog'); s.classList.toggle('on', k === n); s.classList.toggle('done', k < n);
       });
-      Array.prototype.forEach.call(teamBoxes, function (b) {
-        b.addEventListener('change', function () { none.checked = !form.querySelector('[name=teams]:checked'); });
-      });
+      fit();
+      if (quiet) { return; }
+      var top = form.getBoundingClientRect().top;
+      if (top < 0 || top > innerHeight * 0.35) { form.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+      panels[n - 1].focus({preventScroll: true});
+    }
+    if (stepsOn) {
+      form.classList.add('stepping');
+      panels.forEach(function (p) { p.tabIndex = -1; });
+      go(1, true);
+      if (window.ResizeObserver) { var ro = new ResizeObserver(fit); panels.forEach(function (p) { ro.observe(p); }); }
+      else { window.addEventListener('resize', fit); }
+      form.querySelector('[data-next]').addEventListener('click', function () { if (firstStep()) { go(2); } });
+      form.querySelector('[data-prev]').addEventListener('click', function () { go(1); });
+    }
+    // the volunteer tick: `Tovább` instead of `Feliratkozom`, and the two-step bar on top
+    var vol = form.querySelector('[name=volunteer]');
+    function volSync() {
+      var on = !!(vol && vol.checked);
+      form.classList.toggle('vol', on);
+      Array.prototype.forEach.call(form.querySelectorAll('.nl-step[data-step="1"] [data-next]'), function (x) { x.hidden = !on; });
+      Array.prototype.forEach.call(form.querySelectorAll('.nl-step[data-step="1"] [data-send]'), function (x) { x.hidden = on; });
+      fit();
+    }
+    if (vol && stepsOn) { vol.addEventListener('change', volSync); volSync(); }
+    var volunteering = function () { return !!(vol && vol.checked); };
+    // every required answer is on the first page
+    function firstStep() {
+      var name = val('name'), email = val('email');
+      var bad = null;
+      if (name.split(/\s+/).filter(Boolean).length < 2) { bad = ['Kérjük, a teljes neved írd be (vezeték- és keresztnév).', form.querySelector('[name=name]')]; }
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { bad = ['Kérjük, nézd meg az e-mail-címed: így nem érkezne meg a levél.', form.querySelector('[name=email]')]; }
+      else if (!checked('district').length) { bad = ['Kérjük, jelöld be, melyik kerületben meditálnál.', form.querySelector('[data-need=district]')]; }
+      else if (!checked('heard').length && !val('heard_other')) { bad = ['Kérjük, jelöld be vagy írd be, honnan hallottál rólunk.', form.querySelector('[data-need=heard]')]; }
+      else if (!checked('follows').length) { bad = ['Kérjük, jelöld be, hol követsz minket (vagy azt, hogy még sehol).', form.querySelector('[data-need=follows]')]; }
+      if (!bad) { return true; }
+      if (stepsOn && at !== 1) { go(1, true); }
+      fail(bad[0], bad[1]);
+      return false;
     }
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
+      if (!firstStep()) { return; }
+      if (stepsOn && at === 1 && volunteering()) { go(2); return; }  // Enter on the first page turns the page
+      if (volunteering() && !form.querySelector('[name=teams]:checked')) {
+        if (stepsOn && at !== 2) { go(2, true); }
+        return fail('Kérjük, jelöld be, melyik csapatunkban segítenél (vagy lépj vissza, és vedd ki a pipát).', form.querySelector('[data-need=teams]'));
+      }
       // every district and Szigetszentmiklós are chips (2026-12-01), all ticked ones go in one answer
       var districts = checked('district');
       var name = val('name'), email = val('email'), district = districts.join(', ');
       var heard = checked('heard'), follows = checked('follows');
       var heardOther = val('heard_other');  // the always visible `Egyéb:` field (2026-12-01)
-      if (name.split(/\s+/).filter(Boolean).length < 2) { return fail('Kérjük, a teljes neved írd be (vezeték- és keresztnév).', form.querySelector('[name=name]')); }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { return fail('Kérjük, nézd meg az e-mail-címed: így nem érkezne meg a levél.', form.querySelector('[name=email]')); }
-      if (!district) { return fail('Kérjük, jelöld be, melyik kerületben meditálnál.', form.querySelector('[data-need=district]')); }
-      if (!heard.length && !heardOther) { return fail('Kérjük, jelöld be vagy írd be, honnan hallottál rólunk.', form.querySelector('[data-need=heard]')); }
-      if (!follows.length) { return fail('Kérjük, jelöld be, hol követsz minket (vagy azt, hogy még sehol).', form.querySelector('[data-need=follows]')); }
       var progs = checked('prog'), wish = val('wish'), lines = [];
       if (progs.length) { lines.push('Szívesen jönnék: ' + progs.join(', ')); }
       if (wish) { lines.push(wish); }
@@ -113,16 +160,32 @@
       heard.forEach(function (v) { p.append(d.heard, v); });
       if (heardOther) { p.append(d.heard, '__other_option__'); p.append(d.heard + '.other_option_response', heardOther); }
       follows.forEach(function (v) { p.append(d.follows, v); });
-      checked('teams').forEach(function (v) { p.append(d.teams, v); });
+      var picked = volunteering() ? Array.prototype.filter.call(teamBoxes, function (b) { return b.checked; }) : [];
+      picked.forEach(function (b) { p.append(d.teams, b.value); });
       if (lines.length) { p.append(d.programme, lines.join('\n')); }
       p.append(d.newsletter, d.no);
       p.append(d.email, email);
       p.append('pageHistory', '0,1');
-      var btn = form.querySelector('[type=submit]');
+      var posts = [fetch(d.action, {method: 'POST', mode: 'no-cors', body: p})];
+      // a ticked team is a volunteer signup too: the volunteer Google Form gets the name, the address, the districts as
+      // the places, the teams and a note on where it came from; the phone is not asked here (Gergő: „Nem baj”)
+      if (picked.length && d.vfAction) {
+        var v = new URLSearchParams();
+        v.append(d.vfName, name);
+        v.append(d.vfEmail, email);
+        districts.forEach(function (x) { v.append(d.vfPlaces, x); });
+        picked.forEach(function (b) { v.append(d.vfTeams, b.getAttribute('data-vf')); });
+        v.append(d.vfNote, d.vfText);
+        v.append(d.vfNewsletter, d.vfNl);
+        posts.push(fetch(d.vfAction, {method: 'POST', mode: 'no-cors', body: v}));
+      }
+      var btn = panels.length ? panels[at - 1].querySelector('[type=submit]') : form.querySelector('[type=submit]');
       btn.disabled = true; btn.textContent = 'Küldöm…';
-      fetch(d.action, {method: 'POST', mode: 'no-cors', body: p}).then(function () {
+      Promise.all(posts).then(function () {
         form.hidden = true;
         var done = document.getElementById('koszonjuk');
+        var vt = done.querySelector('[data-vol-thanks]');
+        if (vt) { vt.hidden = !picked.length; }
         done.hidden = false; done.focus(); done.scrollIntoView({block: 'center', behavior: 'smooth'});
       }).catch(function () {
         btn.disabled = false; btn.textContent = 'Feliratkozom';

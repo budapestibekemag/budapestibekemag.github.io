@@ -507,6 +507,54 @@ fieldset.bad .chip-check span{border-color:var(--rust)}
 .nl-done h2{margin:0 0 6px}
 @media (max-width:900px){.nl-cols{grid-template-columns:1fr}.nl-col:first-child{padding-right:0}.nl-col+.nl-col{padding-left:0;border-left:0;border-top:1px solid var(--frame);padding-top:20px;margin-top:4px}}
 @media (max-width:640px){.nl-form{padding:20px 16px}.nl-send .btn{width:100%}}
+/* newsletter form, 2026-12-02 evening: the volunteer part is back (Gergő: „ez nem jó, hogy átdob egy másik oldalra”),
+   and `.nl-steps` makes the form two pages that slide sideways (Gergő: „mintha lapoznék egyet”); site.js adds
+   `.stepping`, so without JavaScript both pages show one under the other */
+.nl-prog{display:flex;align-items:center;gap:12px;margin:0 0 20px;font:700 1.2rem var(--serif);color:var(--muted)}
+.nl-prog>span{display:flex;align-items:center;gap:10px;white-space:nowrap;transition:color .3s}
+.nl-prog .stepn{background:transparent;color:var(--muted);border:1.5px solid var(--frame);transition:background .3s,color .3s,border-color .3s}
+.nl-prog>span.on{color:var(--deep)}
+.nl-prog>span.on .stepn{background:var(--deep);color:var(--gold-2);border-color:var(--deep)}
+.nl-prog>span.done .stepn{background:var(--gold-3);color:var(--deep);border-color:var(--gold-2)}
+.nl-prog i{flex:0 1 120px;height:2px;background:var(--frame);position:relative;overflow:hidden}
+.nl-prog i::after{content:"";position:absolute;inset:0;background:var(--gold-2);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.nl-steps.at2 .nl-prog i::after{transform:none}
+.nl-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.nl-step:focus{outline:none}
+.nl-steps .nl-help .team-opts{grid-template-columns:1fr 1fr}
+.nl-steps .nl-help .team-opt.none,.nl-steps .nl-help .team-opts>.team-group{grid-column:1/-1}
+/* the one-off help keeps its own heading; in the two-card rows of the second page it fills the place beside the fifth
+   team, both cards level at the bottom */
+.team-adhoc{display:grid;gap:6px}
+.nl-steps .nl-help .team-adhoc .team-group{margin:0}
+.nl-steps .nl-help .team-opt:has(+.team-adhoc){align-self:end}
+.nl-steps.stepping .nl-view{overflow:hidden;transition:height .45s cubic-bezier(.4,0,.2,1)}
+.nl-steps.stepping .nl-track{display:flex;align-items:flex-start;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.nl-steps.stepping .nl-step{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:4px}
+.nl-steps.stepping.at2 .nl-track{transform:translateX(-100%)}
+.nl-steps:not(.stepping) [data-next],.nl-steps:not(.stepping) [data-prev]{display:none}
+.nl-steps:not(.stepping) .nl-step+.nl-step{border-top:1px solid var(--frame);padding-top:20px;margin-top:10px}
+.nl-steps:not(.stepping) .nl-step:first-child .nl-send{display:none}
+/* the second page only after `Szeretnél nálunk önkénteskedni?` (Gergő, 2026-12-02 evening); the step bar shows on it */
+.nl-steps [hidden]{display:none!important}
+.nl-steps.stepping:not(.at2) .nl-prog{display:none}
+.nl-volq .team-opt{max-width:520px}
+@media (prefers-reduced-motion:reduce){.nl-steps .nl-view,.nl-steps .nl-track,.nl-prog i::after{transition:none!important}}
+@media (max-width:760px){.nl-pair{grid-template-columns:1fr}.nl-steps .nl-help .team-opts{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .nl-prog{font-size:1.02rem;gap:8px;margin-bottom:16px}
+  .nl-prog i{flex-basis:40px}
+  .nl-steps .nl-send .btn{width:auto}
+  .nl-steps .nl-send .btn.main{flex:1}
+  .nl-steps .nl-send small{flex-basis:100%;text-align:center}
+  /* phones (Gergő: „mobilra is optimalizáld”): tighter fields, chips and cards, so the first page is shorter */
+  .nl-steps .fld{margin-bottom:14px}
+  .nl-steps .fld input[type=text],.nl-steps .fld input[type=email]{padding:8px 12px}
+  .nl-steps .chips{gap:6px}
+  .nl-steps .chip-check span{padding:5px 11px 5px 8px;font-size:.87rem;gap:7px}
+  .nl-steps .team-opt{padding:7px 10px;gap:8px}
+  .nl-steps .team-opt em{font-size:.79rem}
+}
 /* "Béketársak a világban": the national My Maps, embedded straight in the page (lazy, 2026-12-02) */
 .worldmap{padding:16px;display:grid;gap:12px}
 .wm-frame{position:relative;aspect-ratio:4/3;max-height:560px;width:100%;border-radius:12px;overflow:hidden;background:var(--cream);border:1px solid var(--frame)}
@@ -525,13 +573,6 @@ fieldset.bad .chip-check span{border-color:var(--rust)}
 .vf-nl .chips{clear:both}
 .vf-ask{margin-top:14px}
 .vf-askq{margin:0 0 4px;font-weight:700;color:var(--deep);font-size:.95rem}
-/* the newsletter form's pointer to the volunteer signup (Gergő, 2026-12-02: volunteers sign up on /onkentesseg/) */
-.vf-link{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;margin-top:4px;padding:12px 14px;border:1.5px solid var(--frame);border-radius:12px;background:var(--cream);color:var(--ink);text-decoration:none}
-.vf-link:hover{border-color:var(--gold-2);color:var(--ink)}
-.vf-link .ti{font-size:1.3rem;text-align:center}
-.vf-link b{display:block;color:var(--deep);font-size:.95rem}
-.vf-link em{display:block;font-style:normal;color:var(--muted);font-size:.84rem;line-height:1.4}
-.vf-link .go{color:var(--gold);font-size:1.2rem}
 
 /* volunteer page, design 5 of mockups/volunteer-layouts (Gergő, 2026-12-02): compact team rows that open, two columns
    on a computer; the roles in three, the steps in four, the history in three columns. On a phone everything is
