@@ -146,7 +146,7 @@
       if (name.split(/\s+/).filter(Boolean).length < 2) { return fail('Kérjük, a teljes neved írd be (vezeték- és keresztnév).', form.querySelector('[name=name]')); }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { return fail('Kérjük, nézd meg az e-mail-címed: így nem érkezne meg a levél.', form.querySelector('[name=email]')); }
       if (!/^\+?[0-9][0-9 ()\/.-]{6,20}$/.test(phone)) { return fail('Kérjük, a telefonszámod számjegyekkel írd be, például +36 30 123 4567.', form.querySelector('[name=phone]')); }
-      if (!places.length) { return fail('Kérjük, jelöld be, hol tudnál személyesen segíteni (vagy azt, hogy csak online).', form.querySelector('[data-need=places]')); }
+      if (!places.length) { return fail('Kérjük, jelöld be, hol tudnál személyesen segíteni (vagy azt, hogy online segítenél).', form.querySelector('[data-need=places]')); }
       if (!teams.length) { return fail('Kérjük, jelöld be, melyik csapatban segítenél szívesen.', form.querySelector('[data-need=teams]')); }
       var p = new URLSearchParams();
       p.append(d.name, name);

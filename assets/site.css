@@ -488,7 +488,7 @@ fieldset.bad .chip-check span{border-color:var(--rust)}
    `Csak online tudok segíteni` under the places and the newsletter question with its follow-up */
 .vf-sec{padding-top:10px}
 .fld input[type=tel]{width:100%;font:inherit;font-size:.97rem;color:var(--ink);background:#fff;border:1.5px solid var(--frame);border-radius:12px;padding:10px 14px}
-.fld .opt{font-style:normal;font-weight:400;color:var(--muted);font-size:.85rem}
+.fld .opt{font-style:normal;font-weight:400;color:var(--muted);font-size:.82rem;background:none;padding:0;border-radius:0;opacity:.85}
 .chips.online{margin-top:10px}
 .chip-check.round span::before{border-radius:50%}
 .vf-nl{padding:14px 16px;border-radius:12px;background:var(--cream)}
