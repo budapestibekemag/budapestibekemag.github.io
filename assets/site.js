@@ -44,6 +44,19 @@
     });
   });
   each('[data-print]', function (b) { b.addEventListener('click', function () { window.print(); }); });
+  // the phone menu (2026-12-02): a details element opens without JavaScript; here it reports its state and closes
+  // on a tap outside, on Escape and after a page is chosen
+  each('[data-more]', function (d) {
+    var s = d.querySelector('summary');
+    function sync() { s.setAttribute('aria-expanded', d.open ? 'true' : 'false'); }
+    sync();
+    d.addEventListener('toggle', sync);
+    d.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('.more-panel a')) { d.open = false; } });
+    document.addEventListener('click', function (ev) { if (d.open && !d.contains(ev.target)) { d.open = false; } });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && d.open) { d.open = false; s.focus(); }
+    });
+  });
   // the newsletter form (Gergő, 2026-12-01): posts into the contact Google Form, so no page change and no Google screen.
   // The answer is sent with no-cors, so the browser cannot read Google's reply; a network failure offers the Google Form.
   each('[data-newsletter-form]', function (form) {
