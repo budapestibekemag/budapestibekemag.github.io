@@ -496,3 +496,10 @@ fieldset.bad .chip-check span{border-color:var(--rust)}
 .vf-nl .chips{clear:both}
 .vf-ask{margin-top:14px}
 .vf-askq{margin:0 0 4px;font-weight:700;color:var(--deep);font-size:.95rem}
+/* the newsletter form's pointer to the volunteer signup (Gergő, 2026-12-02: volunteers sign up on /onkentesseg/) */
+.vf-link{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;margin-top:4px;padding:12px 14px;border:1.5px solid var(--frame);border-radius:12px;background:var(--cream);color:var(--ink);text-decoration:none}
+.vf-link:hover{border-color:var(--gold-2);color:var(--ink)}
+.vf-link .ti{font-size:1.3rem;text-align:center}
+.vf-link b{display:block;color:var(--deep);font-size:.95rem}
+.vf-link em{display:block;font-style:normal;color:var(--muted);font-size:.84rem;line-height:1.4}
+.vf-link .go{color:var(--gold);font-size:1.2rem}
