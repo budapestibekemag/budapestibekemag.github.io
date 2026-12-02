@@ -44,6 +44,13 @@
     });
   });
   each('[data-print]', function (b) { b.addEventListener('click', function () { window.print(); }); });
+  // district chips scroll sideways on phones (2026-12-02): the right edge stops fading once the end is reached
+  each('.chips.districts', function (c) {
+    function edge() { c.classList.toggle('scrolled-end', c.scrollLeft + c.clientWidth >= c.scrollWidth - 2); }
+    c.addEventListener('scroll', edge, {passive: true});
+    window.addEventListener('resize', edge);
+    edge();
+  });
   // the phone menu (2026-12-02): a details element opens without JavaScript; here it reports its state and closes
   // on a tap outside, on Escape and after a page is chosen
   each('[data-more]', function (d) {
