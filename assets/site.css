@@ -474,3 +474,10 @@ fieldset.bad .chip-check span{border-color:var(--rust)}
 .nl-done h2{margin:0 0 6px}
 @media (max-width:900px){.nl-cols{grid-template-columns:1fr}.nl-col:first-child{padding-right:0}.nl-col+.nl-col{padding-left:0;border-left:0;border-top:1px solid var(--frame);padding-top:20px;margin-top:4px}}
 @media (max-width:640px){.nl-form{padding:20px 16px}.nl-send .btn{width:100%}}
+/* "Béketársak a világban": the national My Maps, loaded only on a click (2026-12-02) */
+.worldmap{padding:16px;display:grid;gap:12px}
+.wm-frame{position:relative;aspect-ratio:4/3;max-height:560px;width:100%;border-radius:12px;overflow:hidden;background:var(--cream);border:1px solid var(--frame)}
+.wm-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wm-cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;color:var(--muted)}
+.wm-cover p{margin:0;max-width:34ch}
+@media (max-width:640px){.wm-frame{aspect-ratio:3/4}}
