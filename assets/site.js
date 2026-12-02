@@ -196,3 +196,73 @@
     });
   });
 })();
+
+/* the host signup form on /hazigazdaknak/ (Gergő, 2026-12-02): posts into the host Google Form the way the volunteer
+   form does (no-cors, so a network failure offers the Google Form). `Egyéb:` beside the places and the kind of place
+   goes as the form's „Other”; `Még nem` on the newsletter question opens the subscribe question (pageHistory 0,1). */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-host-form]'), function (form) {
+    var d = form.dataset;
+    var err = form.querySelector('.nl-error');
+    function all(sel) { return Array.prototype.slice.call(form.querySelectorAll(sel)); }
+    function checked(name) { return all('[name=' + name + ']:checked').map(function (i) { return i.value; }); }
+    function val(name) { var el = form.querySelector('[name=' + name + ']'); return el ? el.value.trim() : ''; }
+    function fail(msg, el) {
+      err.textContent = msg; err.hidden = false;
+      if (el) { el.classList.add('bad'); if (el.focus) { el.focus(); } el.scrollIntoView({block: 'center', behavior: 'smooth'}); }
+    }
+    form.addEventListener('input', function (ev) { if (ev.target.classList) { ev.target.classList.remove('bad'); } err.hidden = true; });
+    form.addEventListener('change', function (ev) {
+      var fs = ev.target.closest && ev.target.closest('fieldset, .hf-read'); if (fs) { fs.classList.remove('bad'); } err.hidden = true;
+    });
+    var ask = form.querySelector('.vf-ask');
+    all('[name=nl]').forEach(function (r) {
+      r.addEventListener('change', function () { ask.hidden = checked('nl')[0] !== d.nlNo; });
+    });
+    function withOther(p, key, values, other) {
+      values.forEach(function (v) { p.append(key, v); });
+      if (other) { p.append(key, '__other_option__'); p.append(key + '.other_option_response', other); }
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = val('name'), email = val('email'), phone = val('phone');
+      var places = checked('places'), placesOther = val('places_other');
+      var kind = checked('kind'), kindOther = val('kind_other'), seats = checked('seats')[0];
+      if (name.split(/\s+/).filter(Boolean).length < 2) { return fail('Kérjük, a teljes neved írd be (vezeték- és keresztnév).', form.querySelector('[name=name]')); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { return fail('Kérjük, nézd meg az e-mail-címed: így nem érkezne meg a levél.', form.querySelector('[name=email]')); }
+      if (!/^\+?[0-9][0-9 ()\/.-]{6,20}$/.test(phone)) { return fail('Kérjük, a telefonszámod számjegyekkel írd be, például +36 30 123 4567.', form.querySelector('[name=phone]')); }
+      if (!places.length && !placesOther) { return fail('Kérjük, jelöld be, melyik kerületben van a hely (vagy írd be a települést).', form.querySelector('[data-need=places]')); }
+      if (!kind.length && !kindOther) { return fail('Kérjük, jelöld be vagy írd be, milyen hely.', form.querySelector('[data-need=kind]')); }
+      if (!seats) { return fail('Kérjük, jelöld be, nagyjából hány ember fér el ülve.', form.querySelector('[data-need=seats]')); }
+      if (!checked('read').length) { return fail('Kérjük, olvasd el a házigazda-vállalást, és jelöld be, hogy elolvastad.', form.querySelector('[data-need=read]')); }
+      var p = new URLSearchParams();
+      p.append(d.name, name);
+      p.append(d.email, email);
+      p.append(d.phone, phone);
+      withOther(p, d.places, places, placesOther);
+      withOther(p, d.kind, kind, kindOther);
+      p.append(d.seats, seats);
+      checked('days').forEach(function (v) { p.append(d.days, v); });
+      if (checked('rhythm')[0]) { p.append(d.rhythm, checked('rhythm')[0]); }
+      if (val('note')) { p.append(d.note, val('note')); }
+      checked('read').forEach(function (v) { p.append(d.read, v); });
+      var nl = checked('nl')[0];
+      if (nl) { p.append(d.newsletter, nl); }
+      if (nl === d.nlNo) {
+        if (checked('ask')[0]) { p.append(d.ask, checked('ask')[0]); }
+        p.append('pageHistory', '0,1');
+      }
+      var btn = form.querySelector('[type=submit]');
+      btn.disabled = true; btn.textContent = 'Küldöm…';
+      fetch(d.action, {method: 'POST', mode: 'no-cors', body: p}).then(function () {
+        form.hidden = true;
+        var done = document.getElementById('koszonjuk');
+        done.hidden = false; done.focus(); done.scrollIntoView({block: 'center', behavior: 'smooth'});
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = 'Jelentkezem házigazdának';
+        err.innerHTML = 'Most nem sikerült elküldeni. Próbáld újra egy perc múlva, vagy <a href="' + d.fallback + '" rel="noopener">töltsd ki itt</a>.';
+        err.hidden = false;
+      });
+    });
+  });
+})();

@@ -615,3 +615,43 @@ fieldset.bad .chip-check span{border-color:var(--rust)}
   .chips.districts span,.vf-form .chips.districts span{width:100%;min-height:40px;padding:0 12px 0 9px;white-space:nowrap}
   .chips.districts.scrolled-end{-webkit-mask-image:none;mask-image:none}
 }
+
+/* host pages /hazigazdaknak/ and /hazigazdaknak/vallalas/ (Gergő, 2026-12-02): the signup page reuses the volunteer
+   form's look; the commitment reuses the house rules' cards, with the Doc's semi-bold leads and a row of part chips */
+.hp-duties{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.hp-duty{padding:20px}
+.hp-duty .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--gold-3);font-size:1.3rem;margin-bottom:10px}
+.hp-duty h3{margin:0 0 6px;font-size:1.12rem}
+.hp-duty p{margin:0;color:var(--muted);font-size:.92rem}
+.hp-more{max-width:52em;margin:18px 0 0}
+.hf-read{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--frame)}
+.hf-read .chip-check span{font-size:.95rem}
+.hf-read a{font-weight:700}
+.hf-read .hf-t{font-style:normal}
+.hf-read b{color:var(--gold)}
+.hf-read.bad .chip-check span{border-color:var(--rust)}
+.hp-band{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:16px 20px;text-decoration:none;color:var(--ink);border-left:4px solid var(--gold-2)}
+.hp-band:hover{color:var(--ink);box-shadow:0 14px 34px rgba(17,54,37,.14)}
+.hp-band .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--gold-3);font-size:1.3rem}
+.hp-band b{display:block;color:var(--deep);font-size:1.05rem}
+.hp-band em{display:block;font-style:normal;color:var(--muted);font-size:.9rem}
+.hp-band .go{color:var(--gold);font-size:1.3rem}
+.hc-toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.hc-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border:1.5px solid var(--frame);border-radius:999px;background:var(--paper);color:var(--deep);text-decoration:none;font-size:.88rem;font-weight:600}
+.hc-chip:hover{border-color:var(--gold-2);color:var(--deep)}
+.hc-card{scroll-margin-top:84px}
+.hc-lead{font-weight:650;color:var(--deep)}
+.hc-foot p:first-child{font-size:1.1rem}
+.hc-cta{margin-top:28px}
+@media (max-width:900px){.hp-duties{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .hp-duties{grid-template-columns:1fr;gap:10px}
+  .hp-duty{padding:14px 16px;display:grid;grid-template-columns:40px 1fr;column-gap:12px}
+  .hp-duty .ic{grid-row:span 2;margin:0;width:40px;height:40px}
+  .hc-toc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+  .hc-chip{flex:none}
+  .hc-cta{flex-direction:column;align-items:flex-start}
+  .hp-band{grid-template-columns:40px 1fr}
+  .hp-band .go{display:none}
+}
+@media print{.hc-toc,.hc-cta,.hp-band-sec{display:none!important}.hc-lead{color:#000}}
