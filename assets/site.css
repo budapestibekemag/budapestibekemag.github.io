@@ -710,7 +710,11 @@ fieldset.bad .chip-check span{border-color:var(--rust)}
 .vbody h3{margin:0;font-size:1.2rem}
 .vbody h3 a{color:var(--deep);text-decoration:none}
 .vbody h3 a:hover{color:var(--gold)}
+.vbody h3.big{font-size:1.65rem;letter-spacing:.01em}
 .vsub{margin:2px 0 0;color:var(--soft);font-style:italic;font-size:.95rem}
+.vlink{margin:8px 0 0;font-size:.9rem}
+.vlink a{font-weight:600;text-decoration:none}
+.vlink a:hover{text-decoration:underline}
 .vmeta{margin:8px 0 0;color:var(--muted);font-size:.92rem}
 .vmeta b{color:var(--deep)}
 .vlast{margin:2px 0 0;color:var(--muted);font-size:.88rem}
