@@ -707,14 +707,12 @@ fieldset.bad .chip-check span{border-color:var(--rust)}
 .vthumb-ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold-2);font-size:2rem}
 .vplay{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(17,54,37,.85);color:var(--paper);font-size:.9rem;padding-left:2px}
 .vbody{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
-.vbody h3{margin:0;font-size:1.2rem}
+.vbody h3{margin:0;font-size:1.3rem}
 .vbody h3 a{color:var(--deep);text-decoration:none}
 .vbody h3 a:hover{color:var(--gold)}
-.vbody h3.big{font-size:1.65rem;letter-spacing:.01em}
+.vbtns{flex-wrap:nowrap;gap:8px}
+.vbtns .btn{white-space:nowrap;padding:7px 10px;flex:1 1 auto;justify-content:center;text-align:center}
 .vsub{margin:2px 0 0;color:var(--soft);font-style:italic;font-size:.95rem}
-.vlink{margin:8px 0 0;font-size:.9rem}
-.vlink a{font-weight:600;text-decoration:none}
-.vlink a:hover{text-decoration:underline}
 .vmeta{margin:8px 0 0;color:var(--muted);font-size:.92rem}
 .vmeta b{color:var(--deep)}
 .vlast{margin:2px 0 0;color:var(--muted);font-size:.88rem}
