@@ -719,18 +719,16 @@ fieldset.bad .chip-check span{border-color:var(--rust)}
 .vbody .btns{margin-top:auto;padding-top:12px}
 .mantra-sec{background:linear-gradient(180deg,#efe5cf,var(--cream) 40%)}
 .mtoc .chip{font-size:.82rem;padding:5px 12px}
-.mgroup{margin:34px 0 14px;font-size:1.35rem}
-.mgrid{columns:2 330px;column-gap:18px}
-.mcard{display:block;break-inside:avoid;margin:0 0 18px;padding:22px 24px;border-top:4px solid var(--gold-2);scroll-margin-top:90px}
-.mcard h3{font-size:1.25rem;margin-bottom:6px}
-.mtext{font:600 1.18rem/1.55 var(--serif);color:var(--deep);margin:12px 0}
-.mtext.alt{font-weight:400;font-style:italic;font-size:1.05rem;color:var(--soft);margin-top:4px}
-.mlabel{margin:14px 0 0;font:700 .75rem/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.mnote{color:var(--muted);font-size:.92rem;margin:4px 0}
-.mcard .btns{margin-top:10px}
-.mvids{margin-top:12px;font-size:.9rem}
-.mvids summary{cursor:pointer;color:var(--gold);font-weight:600}
-.mvids ul{columns:2;margin:8px 0 0;padding-left:18px}
-.mvids li{margin:2px 0}
-@media (max-width:640px){.mgrid{columns:1}.mcard{padding:18px}.mtext{font-size:1.12rem}}
-@media print{.phero .btns,#listak,.mtoc,.mvids{display:none!important}.mantra-sec{background:none}.mgrid{columns:2}.mcard{border-top-color:#bbb}}
+.mkey{text-align:center;margin:18px auto 22px;max-width:640px}
+/* the cards follow the mantra sheet Doc: small grey caps labels, large centred serif for the sung text,
+   the Hungarian in another shade (Gergő, 2026-12-17) */
+.mgrid{columns:2 360px;column-gap:20px}
+.mcard{display:block;break-inside:avoid;margin:0 0 20px;padding:24px 22px 22px;text-align:center;border-top:4px solid var(--gold-2);scroll-margin-top:90px}
+.mhead{margin:0 0 4px;font:700 .78rem/1.45 var(--sans);letter-spacing:.1em;color:#707070}
+.mlabel{margin:20px 0 6px;font:700 .72rem/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
+.msung{font:400 1.32rem/1.5 var(--serif);color:#121212;margin:0 0 10px}
+.msung.hu{color:#3d6b57;font-size:1.18rem}
+.msung.inline{display:inline;font-size:1.05em;margin:0}
+.mnote{color:var(--muted);font-size:.9rem;margin:14px 0 0}
+@media (max-width:640px){.mgrid{columns:1}.mcard{padding:20px 14px}.msung{font-size:1.22rem}.msung.hu{font-size:1.1rem}}
+@media print{.phero .btns,#listak,.mtoc,.mkey{display:none!important}.mantra-sec{background:none}.mgrid{columns:2}.mcard{border-top-color:#bbb}.msung.hu{color:#3d6b57}}
