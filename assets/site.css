@@ -719,16 +719,20 @@ fieldset.bad .chip-check span{border-color:var(--rust)}
 .vbody .btns{margin-top:auto;padding-top:12px}
 .mantra-sec{background:linear-gradient(180deg,#efe5cf,var(--cream) 40%)}
 .mtoc .chip{font-size:.82rem;padding:5px 12px}
-.mkey{text-align:center;margin:18px auto 22px;max-width:640px}
+.mtoc{justify-content:center;max-width:680px;margin-left:auto;margin-right:auto}
+.mnote.mkey{text-align:center;margin:18px auto 22px;max-width:640px}
 /* the cards follow the mantra sheet Doc: small grey caps labels, large centred serif for the sung text,
-   the Hungarian in another shade (Gergő, 2026-12-17) */
-.mgrid{columns:2 360px;column-gap:20px}
+   the Hungarian in another shade (Gergő, 2026-12-17); one mantra per card and the Hungarian as large as the
+   original, only the colour differs (Gergő, 2026-12-18). One centred column on screen: two CSS columns flow
+   downwards and put card 6 beside card 1, which broke the ranked order; print keeps two columns */
+.mgrid{max-width:680px;margin:0 auto}
 .mcard{display:block;break-inside:avoid;margin:0 0 20px;padding:24px 22px 22px;text-align:center;border-top:4px solid var(--gold-2);scroll-margin-top:90px}
 .mhead{margin:0 0 4px;font:700 .78rem/1.45 var(--sans);letter-spacing:.1em;color:#707070}
 .mlabel{margin:20px 0 6px;font:700 .72rem/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
 .msung{font:400 1.32rem/1.5 var(--serif);color:#121212;margin:0 0 10px}
-.msung.hu{color:#3d6b57;font-size:1.18rem}
+.msung.hu{color:#3d6b57}
+.mhead+.msung{margin-top:16px}
 .msung.inline{display:inline;font-size:1.05em;margin:0}
 .mnote{color:var(--muted);font-size:.9rem;margin:14px 0 0}
-@media (max-width:640px){.mgrid{columns:1}.mcard{padding:20px 14px}.msung{font-size:1.22rem}.msung.hu{font-size:1.1rem}}
-@media print{.phero .btns,#listak,.mtoc,.mkey{display:none!important}.mantra-sec{background:none}.mgrid{columns:2}.mcard{border-top-color:#bbb}.msung.hu{color:#3d6b57}}
+@media (max-width:640px){.mcard{padding:20px 14px}.msung{font-size:1.22rem}}
+@media print{.phero .btns,#listak,.mtoc,.mkey{display:none!important}.mantra-sec{background:none}.mgrid{columns:2;max-width:none}.mcard{border-top-color:#bbb}.msung.hu{color:#3d6b57}}
