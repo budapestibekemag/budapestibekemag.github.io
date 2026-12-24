@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#113625">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=dbd178840f">
+<link rel="stylesheet" href="assets/site.css?v=64a72d63d6">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hu_HU">
 <meta property="og:site_name" content="Budapesti Békemag">
@@ -48,25 +48,69 @@
   </div>
 </header>
 <main id="main">
+<script>
+if (window.requestAnimationFrame && window.IntersectionObserver && window.matchMedia
+    && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('count-wait'); }
+</script>
 <section class="hero">
-  <div class="hero-in">
+  <div class="hero-in counted">
     <div>
       <p class="eyebrow">Ingyenes, személyes közös meditáció</p>
       <h1>Békemeditáció <em>Budapesten</em></h1>
       <p class="lead">Együtt csendesedünk el, és együtt kapcsolódunk az esti közös meditációhoz. Mindenkit szeretettel várunk, akkor is, ha még sosem meditáltál.</p>
       <div class="btns"><a class="btn gold" href="#kovetkezo">A következő alkalom</a><a class="btn light" href="naptar/">Naptár</a></div>
+      <p class="count"><span class="count-n" data-count="336" style="--digits:3">336</span> <span class="count-t"><b>ennyien meditáltunk már együtt, egy térben</b> <span class="count-o"><span class="count-k" data-count="29" style="--digits:2">29</span> alkalom 2026 ősze óta</span> <small><span>Budapesten és környékén.</span> <span>Aki visszatér, minden alkalommal újra számít.</span></small></span></p>
       <a class="live-pill" data-live href="https://www.youtube.com/@Bekemeditaciomindennap/live" rel="noopener"><span class="dot"></span><span data-live-text>Minden este 20:22-kor élőben a YouTube-on</span></a>
     </div>
     <div class="hero-art"><div class="halo"></div><picture><source srcset="assets/emblem.webp" type="image/webp"><img src="assets/emblem.png" alt="A Budapesti Békemag jelképe: meditáló alak galambbal, fa, napfelkelte és víz" width="560" height="542"></picture></div>
   </div>
-</section><section class="wrap next" id="kovetkezo">
+</section>
+<script>
+(function () {
+  var root = document.documentElement, els = document.querySelectorAll('[data-count]'), twins = [], over = false;
+  if (!root.classList.contains('count-wait')) { return; }
+  function each(fn) { Array.prototype.forEach.call(els, fn); }
+  function done() {
+    over = true;
+    each(function (el) { el.textContent = el.getAttribute('data-count'); el.removeAttribute('aria-hidden'); });
+    twins.forEach(function (twin) { twin.remove(); });
+    twins = [];
+  }
+  try {
+    var ms = 1800, start = null;
+    each(function (el) {
+      var twin = document.createElement('span');
+      twin.className = 'sr';
+      twin.textContent = el.getAttribute('data-count');
+      el.parentNode.insertBefore(twin, el);
+      twins.push(twin);
+      el.setAttribute('aria-hidden', 'true');
+      el.textContent = '0';
+    });
+    var step = function (now) {
+      if (over) { return; }
+      if (start === null) { start = now + 250; }  // a breath on 0, so the start is seen
+      var t = Math.min(1, Math.max(0, now - start) / ms);
+      if (t === 1) { done(); return; }
+      each(function (el) { el.textContent = Math.floor(el.getAttribute('data-count') * (1 - Math.pow(1 - t, 3))); });
+      requestAnimationFrame(step);
+    };
+    var io = new IntersectionObserver(function (seen) {
+      if (seen.some(function (s) { return s.isIntersecting; })) { io.disconnect(); requestAnimationFrame(step); }
+    }, {threshold: 0.6});
+    io.observe(els[0]);
+    window.addEventListener('beforeprint', done);
+  } catch (err) { done(); }
+  root.classList.remove('count-wait');
+})();
+</script><section class="wrap next" id="kovetkezo">
   <article class="card feature" data-date="2026-12-30" data-upcoming>
     <div class="dt big" aria-hidden="true"><span class="m">dec.</span><span class="d">30</span><span class="w">szerda</span></div>
     <div>
       <p class="kicker">A következő alkalom <span class="rel" data-rel="2026-12-30" hidden></span></p>
       <h2><a href="alkalom/2026-12-30-onfejlesztok-haza/">Évzáró spiráljárás, morzsaparti és Békemeditáció</a></h2>
       <p class="meta"><span>🕰️ Szerda, december 30., 16:00-tól</span><span>📍 Önfejlesztők Háza, VI. kerület</span></p>
-      <ul class="sched"><li><span class="t">🚪 16:00-16:30</span><span>Érkezés</span></li><li><span class="t">🌀 16:30-17:45</span><span>Spiráljárás: ősi hagyomány az év zárásakor, önismereti folyamat, előzetes ismeret nem kell (vezeti: Tóth Gabriella Réka, önszeretet coach)</span></li><li><span class="t">☕ 17:45-18:00</span><span>Szünet és érkezés a Morzsapartira</span></li><li><span class="t">🍪 18:00-19:40</span><span>Morzsaparti: könnyed, kötetlen beszélgetés, teázás, gitározás, éneklés</span></li><li><span class="t">☕ 19:40-20:00</span><span>Szünet és érkezés a meditációra</span></li><li><span class="t">🕊️ 20:00-20:22</span><span>Hangolódás, elcsendesülés</span></li><li><span class="t">🧘 20:22-tól</span><span>Békemeditáció, melyhez közösen kapcsolódunk</span></li></ul>
+      <ul class="sched"><li><span class="t">🚪 16:00-16:30</span><span>Érkezés</span></li><li><span class="t">🌀 16:30-17:45</span><span>Évzáró spiráljárás (vezeti: Tóth Gabi)</span></li><li><span class="t">☕ 17:45-18:00</span><span>Szünet, érkezés a morzsapartira</span></li><li><span class="t">🍪 18:00-19:40</span><span>Morzsaparti: beszélgetés, teázás</span></li><li><span class="t">☕ 19:40-20:00</span><span>Szünet, érkezés a meditációra</span></li><li><span class="t">🕊️ 20:00-20:22</span><span>Hangolódás</span></li><li><span class="t">🧘 20:22-tól</span><span>Békemeditáció</span></li></ul>
       <div class="btns"><a class="btn main" href="https://forms.gle/e5Lq6JB93qiH4yHN7" rel="noopener">Jelentkezem</a><a class="btn line" href="alkalom/2026-12-30-onfejlesztok-haza/">Részletek</a><a class="btn line" href="https://www.facebook.com/events/2439737240208139/" rel="noopener">Facebook-esemény</a></div>
     </div>
   </article>
