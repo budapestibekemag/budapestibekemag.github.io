@@ -370,6 +370,11 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
 .letter-cta>div:nth-child(2){flex:1}
 @media (max-width:640px){.letter-cta{flex-wrap:wrap}.letter-cta .btn{width:100%;text-align:center}}
 
+/* an evening whose day is set, without a signup form yet (2026-12-25) */
+.soonpill{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;border:1.5px dashed var(--blue);color:var(--blue);font:600 .84rem/1.2 var(--sans)}
+.cal .cev.soon{background:var(--paper);color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}.cal .cev.soon b{color:var(--blue)}
+.legend i.soon{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--blue)}
+
 /* map page (/terkep/, 2026-12-01): districts coloured by how often we meet there */
 .mapsec{padding-top:34px}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -388,8 +393,16 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
 .bpmap .labels text{font:600 17px var(--sans);fill:#9B9682;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .bpmap .labels text.on{font-weight:800;font-size:19px;fill:var(--deep)}
 .bpmap .labels text.r-weekly,.bpmap .labels text.r-biweekly{fill:#fff}
-.bpmap .r-planned path{fill:#D6E4EF}.bpmap .r-planned:hover path{fill:#C4D7E6}
-.bpmap .labels text.r-planned{fill:var(--blue)}
+/* set day = blue, no day yet = plum: two hues, not two shades (Gergő, 2026-12-25: „ugyanolyan színűek, és ez nem jó”) */
+.bpmap .r-planned path{fill:#8FB9E0}.bpmap .r-planned:hover path{fill:#79A8D4}
+.bpmap .labels text.r-planned{fill:#143A5C}.bpmap .labels text.r-forming{fill:#6B3A6E}
+.bpmap .r-forming path{fill:#E7D3E8;stroke:#8A5A8D;stroke-width:2;stroke-dasharray:7 5}.bpmap .r-forming:hover path{fill:#DABFDC}
+/* the next evening's day under each pin (2026-12-25) */
+.bpmap .nextdate{display:none}.bpmap .nextdate.show{display:inline}
+.bpmap .nextdate rect{fill:var(--paper);stroke:var(--gold-2);stroke-width:2}
+.bpmap .nextdate text{font:700 17px var(--sans);fill:var(--deep);text-anchor:middle;dominant-baseline:central}
+.bpmap .r-planned .nextdate rect{stroke:var(--blue);stroke-dasharray:4 3}.bpmap .r-planned .nextdate text{fill:var(--blue)}
+.bpmap .pin:hover .nextdate rect,.bpmap .pin.sel .nextdate rect{fill:var(--gold-3)}
 .bpmap .vnames text{font:700 19px var(--sans);fill:var(--deep);paint-order:stroke;stroke:rgba(255,253,246,.92);stroke-width:5px;stroke-linejoin:round;pointer-events:none;transition:opacity .2s ease}
 .bpmap .vnames .end{text-anchor:end}
 .bpmap .vnames text{opacity:0}.bpmap .vnames text.hov,.bpmap .vnames text.sel{opacity:1}
@@ -398,7 +411,7 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
 .bpmap .vnames .r-planned{fill:var(--blue);font-style:italic}
 .bpmap .vnames .town{font:italic 600 15px var(--serif);fill:var(--muted)}
 .bpmap .pin{cursor:pointer}
-.bpmap .pin.r-planned .dot{stroke:var(--blue);stroke-dasharray:4 3}
+.bpmap .pin.r-planned .dot{stroke:var(--blue)}
 .bpmap .pin .hit{fill:transparent}
 .bpmap .pin .dot{fill:#fff;stroke:var(--deep);stroke-width:4;transition:r .15s ease}
 .bpmap .pin.r-monthly .dot,.bpmap .pin.r-occasional .dot{stroke:var(--gold)}
@@ -413,7 +426,8 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
 .bpmap[data-filter="biweekly"] .dist.on:not(.r-biweekly) path,.bpmap[data-filter="biweekly"] .pin:not(.r-biweekly),
 .bpmap[data-filter="monthly"] .dist.on:not(.r-monthly) path,.bpmap[data-filter="monthly"] .pin:not(.r-monthly),
 .bpmap[data-filter="occasional"] .dist.on:not(.r-occasional) path,.bpmap[data-filter="occasional"] .pin:not(.r-occasional),
-.bpmap[data-filter="planned"] .dist.on:not(.r-planned) path,.bpmap[data-filter="planned"] .pin:not(.r-planned){opacity:.22}
+.bpmap[data-filter="planned"] .dist.on:not(.r-planned) path,.bpmap[data-filter="planned"] .pin:not(.r-planned),
+.bpmap[data-filter="forming"] .dist.on:not(.r-forming) path,.bpmap[data-filter="forming"] .pin:not(.r-forming){opacity:.22}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 9px;border-radius:999px;border:1.5px solid var(--frame);background:var(--paper);font:600 .88rem/1.2 var(--sans);color:var(--deep);cursor:pointer;transition:background .15s ease,border-color .15s ease}
 .chip:hover{border-color:var(--gold-2)}
@@ -424,7 +438,8 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
 .sw{display:inline-block;flex:none;width:16px;height:16px;border-radius:5px;border:1px solid rgba(17,54,37,.15)}
 .sw.r-weekly{background:#174631}.sw.r-biweekly{background:#5E9470}.sw.r-monthly{background:#D2AE60}
 .sw.r-occasional{background:repeating-linear-gradient(45deg,#D9B46E 0 3px,#F7EBCF 3px 7px)}
-.sw.r-planned{background:#D6E4EF;border:1.5px dashed var(--blue)}
+.sw.r-planned{background:#8FB9E0;border:1.5px solid var(--blue)}
+.sw.r-forming{background:#E7D3E8;border:1.5px dashed #8A5A8D}
 .sw.none{background:#F3EEE1}
 .legend-note{margin:14px 0 0;font-size:.86rem;color:var(--muted)}
 .mapnote{margin:6px 2px 0;font-size:.74rem;color:var(--muted);text-align:right}
@@ -450,6 +465,8 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
 .mv .nx-h{margin:12px 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .mv .nexts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
 .mv .nexts a{display:flex;flex-wrap:wrap;align-items:baseline;align-content:center;column-gap:8px;min-height:44px;box-sizing:border-box;padding:7px 12px;border-radius:12px;background:var(--cream);text-decoration:none;color:var(--ink);font-size:.92rem;line-height:1.35;transition:background .15s ease}
+.mv .nexts .nolink{display:flex;flex-wrap:wrap;align-items:baseline;align-content:center;column-gap:8px;min-height:44px;box-sizing:border-box;padding:7px 12px;border-radius:12px;border:1px dashed var(--frame);color:var(--ink);font-size:.92rem;line-height:1.35}
+.mv .nexts.coming a{align-items:center}.mv.intro .legend{margin-top:18px}
 .mv .nexts a:hover{background:var(--gold-3)}
 .mv .nexts b{color:var(--deep)}
 .mv .nexts i{font-style:normal}
@@ -475,6 +492,7 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
   .mvgrid .mv.sel{display:none}
   .bpmap .labels text{font-size:21px}.bpmap .labels text.on{font-size:24px}
   .bpmap .pin .dot{stroke-width:5}
+  .bpmap .nextdate text{font-size:25px}.bpmap .nextdate rect{x:-56px;y:-19px;width:112px;height:38px;rx:19px}
   .bpmap .vnames text{font-size:27px;stroke-width:7px}
   .bpmap .vnames .mid,.bpmap .vnames .town{font-size:23px}
 }

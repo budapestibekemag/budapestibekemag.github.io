@@ -128,6 +128,17 @@
     }
   });
 
+  // the date tag under a pin: the first day that has not passed (Budapest time), also when the site was not rebuilt
+  var today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Budapest', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+  all('.pin').forEach(function (pin) {
+    var shown = false;
+    Array.prototype.forEach.call(pin.querySelectorAll('.nextdate'), function (t) {
+      var on = !shown && t.getAttribute('data-date') >= today;
+      t.classList.toggle('show', on);
+      shown = shown || on;
+    });
+  });
+
   // a small label under the mouse (computers only; on phones the tap opens the card)
   if (window.matchMedia('(hover: hover)').matches) {
     // the venue names stay hidden until the pointer is on their district or pin (Gergő, 2026-12-01)
