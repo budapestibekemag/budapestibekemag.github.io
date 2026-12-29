@@ -22,7 +22,10 @@
   function phone() { return window.matchMedia('(max-width: 900px)').matches; }
 
   function mark(districtId, venueId) {
-    all('.dist').forEach(function (a) { a.classList.toggle('sel', !!districtId && a.getAttribute('data-d') === districtId); });
+    all('.dist, .labels [data-d]').forEach(function (a) { a.classList.toggle('sel', !!districtId && a.getAttribute('data-d') === districtId); });
+    // the chosen district's outline, over every neighbour
+    var shape = districtId && svg.querySelector('.dist.sel .area');
+    svg.querySelector('.selring').setAttribute('d', shape ? shape.getAttribute('d') : '');
     // pins and the venue names on the map light up with their venue or district
     all('.pin, .vname').forEach(function (a) {
       var id = a.getAttribute('data-v') || a.getAttribute('data-for');
@@ -30,7 +33,11 @@
       var hit = venueId ? id === venueId : (!!districtId && !!c && c.getAttribute('data-district') === districtId);
       a.classList.toggle('sel', hit);
     });
-    svg.classList.toggle('has-sel', !!(districtId || venueId));
+    // everything else steps back; without a choice, whatever the rhythm filter leaves out
+    all('.dist.on, .labels .on, .pin').forEach(function (a) {
+      var back = districtId || venueId ? !a.classList.contains('sel') : !!filter && !a.classList.contains('r-' + filter);
+      a.classList.toggle('dim', back);
+    });
   }
 
   // the grid: the rhythm filter hides cards, the chosen venues are highlighted
@@ -82,7 +89,6 @@
 
   function setFilter(r) {
     filter = r;
-    svg.setAttribute('data-filter', r);
     chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === r)); });
   }
 

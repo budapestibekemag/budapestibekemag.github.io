@@ -4,6 +4,10 @@
   --deep:#113625;--deep-2:#0b2619;--gold:#A5711E;--gold-2:#C9A961;--gold-3:#F1E2C0;
   --soft:#3E6B4F;--cream:#F5EEDE;--paper:#FFFDF6;--frame:#E2D6BC;--ink:#1f2a22;--muted:#56665a;
   --plum:#6B3F69;--rust:#B0552D;--blue:#3F6F96;--green:#3E6B4F;
+  /* the map's rhythms (/terkep/, 2026-12-29): lightness falls into steps, so they part without hue too */
+  --m-weekly:#547F62;--m-biweekly:#80A584;--m-monthly:#D0B572;--m-occasional:#AFC5CF;--m-forming:#F0C39B;--m-forming-line:rgba(176,85,45,.28);
+  /* the same five at 40% on the card, for the districts stepping back while another one is chosen */
+  --p-weekly:#BBCBBB;--p-biweekly:#CCDAC8;--p-monthly:#ECE0C1;--p-occasional:#DFE7E6;--p-forming:#F9E6D2;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --r:16px;--shadow:0 1px 2px rgba(17,54,37,.06),0 10px 30px rgba(17,54,37,.09);
@@ -383,22 +387,27 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
 .bpmap .area{fill:#F3EEE1;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;transition:fill .2s ease,opacity .2s ease,filter .2s ease}
 .bpmap .dist:hover .area{fill:#E9E1CC}
 .bpmap .dist.on{cursor:pointer}
-.bpmap .r-weekly .area{fill:#174631}.bpmap .r-weekly:hover .area{fill:#0d2d1f}
-.bpmap .r-biweekly .area{fill:#5E9470}.bpmap .r-biweekly:hover .area{fill:#4C805E}
-.bpmap .r-monthly .area{fill:#D2AE60}.bpmap .r-monthly:hover .area{fill:#C29C4A}
-.bpmap .r-occasional .area{fill:#4A83B8}.bpmap .r-occasional:hover .area{fill:#3B72A6}
+/* muted fills of one family (Gergő, 2026-12-29: the green and the blue were „túlságosan erős”); --m-* stand in :root */
+.bpmap .r-weekly .area{fill:var(--m-weekly)}.bpmap .r-weekly:hover .area{fill:#476F55}
+.bpmap .r-biweekly .area{fill:var(--m-biweekly)}.bpmap .r-biweekly:hover .area{fill:#7CA180}
+.bpmap .r-monthly .area{fill:var(--m-monthly)}.bpmap .r-monthly:hover .area{fill:#C5A862}
+.bpmap .r-occasional .area{fill:var(--m-occasional)}.bpmap .r-occasional:hover .area{fill:#A0B9C5}
+.bpmap .r-forming .area{fill:var(--m-forming)}.bpmap .r-forming:hover .area{fill:#E9B487}
 /* one line round the whole city and one round a town beside it (Gergő, 2026-12-25: „hogy az már nem Budapest”) */
-.bpmap .edge{fill:none;stroke:var(--deep);stroke-width:8;stroke-linejoin:round;pointer-events:none}
+.bpmap .edge{fill:none;stroke:var(--soft);stroke-width:8;stroke-linejoin:round;pointer-events:none}
 .bpmap .dist:focus-visible{outline:none}.bpmap .dist:focus-visible .area{stroke:var(--gold);stroke-width:4}
-.bpmap .dist.sel .area{stroke:var(--gold);stroke-width:5}
-.bpmap .danube path{fill:none;stroke:#BFD9E6;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.9;pointer-events:none}
-.bpmap .labels text{font:600 17px var(--sans);fill:#9B9682;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+/* where the city meets a town of the same colour: a thick line, only along the border they share */
+.bpmap .townborder{fill:none;stroke:var(--soft);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.bpmap .townborder.gap{stroke:var(--paper);stroke-width:16;stroke-linecap:square}
+/* `Készülőben`: hair-thin lines, tone on tone, over whichever fill the area has (plain, hover, stepping back) */
+.bpmap .stripes{fill:none;stroke:var(--m-forming-line);stroke-width:1.2;pointer-events:none;transition:opacity .2s ease}
+.bpmap .dim .stripes{opacity:.55}
+/* the chosen one's outline is drawn last (map.js copies its shape there), so no neighbour covers it */
+.bpmap .selring{fill:none;stroke:var(--gold);stroke-width:5;stroke-linejoin:round;pointer-events:none}
+.bpmap .danube path{fill:none;stroke:#C9DFE8;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.9;pointer-events:none}
+.bpmap .labels text{font:600 17px var(--sans);fill:#676350;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .bpmap .labels text.on{font-weight:800;font-size:19px;fill:var(--deep)}
-.bpmap .labels text.r-weekly,.bpmap .labels text.r-biweekly,.bpmap .labels text.r-occasional{fill:#fff}
-/* in preparation = plum stripes, the only hatch on the map, so it does not hang on colour alone (Gergő, 2026-12-25:
-   „csíkossal legyen megjelölve a készülőben levő”); the .sw swatch has the same stripes, direction and ratio */
-.bpmap .r-forming .area,.bpmap .r-forming:hover .area{fill:url(#hatch);stroke:#8A5A8D}.bpmap .r-forming:hover .area{filter:brightness(.94)}
-.bpmap .labels text.r-forming{fill:#4F2452;paint-order:stroke;stroke:#F8EEF8;stroke-width:7px;stroke-linejoin:round}
+.bpmap .labels text.r-weekly{fill:#fff} /* only the deepest fill takes white, the others the dark green of .on */
 /* the next evening's day under each pin (2026-12-25) */
 .bpmap .nextdate{display:none}.bpmap .nextdate.show{display:inline}
 .bpmap .nextdate rect{fill:var(--paper);stroke:var(--gold-2);stroke-width:2}
@@ -408,24 +417,24 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
 .bpmap .vnames .end{text-anchor:end}
 .bpmap .vnames text{opacity:0}.bpmap .vnames text.hov,.bpmap .vnames text.sel{opacity:1}
 .bpmap .labels .placelab{font:700 26px var(--serif);fill:var(--deep);text-anchor:start}
+.bpmap .labels text.townlab{font:700 23px var(--serif)}
 .bpmap .vnames .mid{text-anchor:middle;font-size:16px}
 .bpmap .vnames .town{font:italic 600 15px var(--serif);fill:var(--muted)}
 .bpmap .pin{cursor:pointer}
 .bpmap .pin .hit{fill:transparent}
 .bpmap .pin .dot{fill:#fff;stroke:var(--deep);stroke-width:4;transition:r .15s ease}
-.bpmap .pin.r-monthly .dot{stroke:var(--gold)}
 .bpmap .pin .ring{fill:rgba(201,169,97,.35);opacity:0;transition:opacity .2s ease}
 .bpmap .pin:hover .ring,.bpmap .pin.sel .ring,.bpmap .pin:focus-visible .ring{opacity:1}
 .bpmap .pin.r-weekly .ring{animation:pinpulse 2.8s ease-out infinite;opacity:1;fill:rgba(201,169,97,.45)}
 .bpmap .pin.sel .dot{fill:var(--gold-2)}
 .bpmap .pin:focus-visible{outline:none}
 @keyframes pinpulse{0%{r:8;opacity:.9}80%,100%{r:24;opacity:0}}
-.bpmap.has-sel .dist.on:not(.sel) path,.bpmap.has-sel .pin:not(.sel){opacity:.45}
-.bpmap[data-filter="weekly"] .dist.on:not(.r-weekly) path,.bpmap[data-filter="weekly"] .pin:not(.r-weekly),
-.bpmap[data-filter="biweekly"] .dist.on:not(.r-biweekly) path,.bpmap[data-filter="biweekly"] .pin:not(.r-biweekly),
-.bpmap[data-filter="monthly"] .dist.on:not(.r-monthly) path,.bpmap[data-filter="monthly"] .pin:not(.r-monthly),
-.bpmap[data-filter="occasional"] .dist.on:not(.r-occasional) path,.bpmap[data-filter="occasional"] .pin:not(.r-occasional),
-.bpmap[data-filter="forming"] .dist.on:not(.r-forming) path,.bpmap[data-filter="forming"] .pin:not(.r-forming){opacity:.22}
+/* map.js marks what steps back (`dim`) while a district is chosen or a rhythm is filtered: a paler fill, not transparency,
+   which let the outlines underneath show through */
+.bpmap .dim.r-weekly .area{fill:var(--p-weekly)}.bpmap .dim.r-biweekly .area{fill:var(--p-biweekly)}.bpmap .dim.r-monthly .area{fill:var(--p-monthly)}.bpmap .dim.r-occasional .area{fill:var(--p-occasional)}.bpmap .dim.r-forming .area{fill:var(--p-forming)}
+.bpmap .labels text.dim{fill:var(--deep)}
+.bpmap .pin.dim .dot{stroke:#93A398}.bpmap .pin.dim .ring{animation:none;opacity:0}
+.bpmap .pin.dim .nextdate rect{stroke:var(--frame)}.bpmap .pin.dim .nextdate text{fill:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 9px;border-radius:999px;border:1.5px solid var(--frame);background:var(--paper);font:600 .88rem/1.2 var(--sans);color:var(--deep);cursor:pointer;transition:background .15s ease,border-color .15s ease}
 .chip:hover{border-color:var(--gold-2)}
@@ -434,9 +443,8 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
 .chip[aria-pressed="true"] small{background:rgba(255,255,255,.16);color:var(--paper)}
 .chip.static{cursor:default;color:var(--muted);border-style:dashed}
 .sw{display:inline-block;flex:none;width:16px;height:16px;border-radius:5px;border:1px solid rgba(17,54,37,.15)}
-.sw.r-weekly{background:#174631}.sw.r-biweekly{background:#5E9470}.sw.r-monthly{background:#D2AE60}
-.sw.r-occasional{background:#4A83B8}
-.sw.r-forming{background:repeating-linear-gradient(-45deg,#A974AC 0 2.4px,#F8EEF8 2.4px 6px);border-color:#A974AC}
+.sw.r-weekly{background:var(--m-weekly)}.sw.r-biweekly{background:var(--m-biweekly)}.sw.r-monthly{background:var(--m-monthly)}
+.sw.r-occasional{background:var(--m-occasional)}.sw.r-forming{background:repeating-linear-gradient(135deg,transparent 0 2.4px,var(--m-forming-line) 2.7px 3.5px,transparent 3.8px 4px) var(--m-forming)}
 .sw.none{background:#F3EEE1}
 .legend-note{margin:14px 0 0;font-size:.86rem;color:var(--muted)}
 .mapnote{margin:6px 2px 0;font-size:.74rem;color:var(--muted);text-align:right}
@@ -492,7 +500,7 @@ a.chip:hover{border-color:var(--gold);color:var(--gold)}
   .bpmap .nextdate text{font-size:25px}.bpmap .nextdate rect{x:-56px;y:-19px;width:112px;height:38px;rx:19px}
   .bpmap .vnames text{font-size:27px;stroke-width:7px}
   .bpmap .vnames .mid,.bpmap .vnames .town{font-size:23px}
-  .bpmap .labels .placelab{font-size:42px}
+  .bpmap .labels .placelab{font-size:42px}.bpmap .labels text.townlab{font-size:32px}
 }
 /* newsletter form on /hirlevel/: design 3 of mockups/newsletter-mockups.html (2026-12-01 late) */
 .nl-hero .phero-in{padding-top:30px;padding-bottom:34px}
